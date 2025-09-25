@@ -1,7 +1,8 @@
 package org.example.universomagico.service;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.example.universomagico.DTO.HistoriaDTO;
-import org.example.universomagico.HistoriasMapper;
+import org.example.universomagico.mapper.HistoriasMapper;
 import org.example.universomagico.model.Historias;
 import org.example.universomagico.repository.HistoriasRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,14 +36,17 @@ public class HistoriasService {
         historiasRepository.deleteById(id);
     }
 
+    public Optional<Historias> buscarHistoriaPorID(long id) {
+        return historiasRepository.findById(id);
+    }
+
     public HistoriaDTO editarHistoria(Long id,HistoriaDTO historiaDTO) {
-        Optional<Historias> historias = historiasRepository.findById(id);
-        if (historias.isPresent()) {
-            Historias his = historiasMapper.map(historiaDTO);
-            historiaDTO.setId(id);
-            Historias historiasEdit = historiasRepository.save(his);
-            return historiasMapper.map(historiasEdit);
+        if (!historiasRepository.existsById(id)) {
+            throw new EntityNotFoundException("História não encontrada com ID: " + id);
         }
-        return null;
+        historiaDTO.setId(id);
+        Historias historia = historiasMapper.map(historiaDTO);
+        Historias historiaSalva = historiasRepository.save(historia);
+        return historiasMapper.map(historiaSalva);
     }
 }
