@@ -40,6 +40,7 @@ public class HistoriasService {
         return historiasRepository.findById(id);
     }
 
+
     public HistoriaDTO editarHistoria(Long id,HistoriaDTO historiaDTO) {
         if (!historiasRepository.existsById(id)) {
             throw new EntityNotFoundException("História não encontrada com ID: " + id);

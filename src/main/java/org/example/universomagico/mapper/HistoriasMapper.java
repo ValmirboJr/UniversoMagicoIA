@@ -1,4 +1,4 @@
-package org.example.universomagico;
+package org.example.universomagico.mapper;
 
 import org.example.universomagico.DTO.HistoriaDTO;
 import org.example.universomagico.model.Historias;
@@ -13,6 +13,7 @@ public class HistoriasMapper {
         historias.setNomeHeroi(historiaDTO.getNomeHeroi());
         historias.setNomeVilao(historiaDTO.getNomeVilao());
         historias.setTema(historiaDTO.getTema());
+        historias.setTitulo(historiaDTO.getTitulo());
         return historias;
     }
     public HistoriaDTO map(Historias historias) {
@@ -20,6 +21,8 @@ public class HistoriasMapper {
         historiaDTO.setId(historias.getId());
         historiaDTO.setNomeHeroi(historias.getNomeHeroi());
         historiaDTO.setTema(historias.getTema());
+        historiaDTO.setNomeVilao(historias.getNomeVilao());
+        historiaDTO.setTitulo(historias.getTitulo());
         return historiaDTO;
     }
 }

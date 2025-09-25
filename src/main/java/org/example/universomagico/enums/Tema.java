@@ -1,4 +1,9 @@
 package org.example.universomagico.enums;
 
-public class Tema {
+public enum Tema {
+
+    FANTASIA,
+    AVENTURA,
+    TERROR,
+    FICCAO_CIENTIFICA
 }
